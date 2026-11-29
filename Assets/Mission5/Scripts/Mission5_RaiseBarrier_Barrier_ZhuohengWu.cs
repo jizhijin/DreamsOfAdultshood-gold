@@ -38,6 +38,7 @@ public class Mission5_RaiseBarrier_Barrier_ZhuohengWu : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         Activated = ready && Time.timeScale > 0f && hotbar.isActiveAndEnabled &&
             hotbar.SelectedSlotIndex == 2;
     }

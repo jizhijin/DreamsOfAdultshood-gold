@@ -34,6 +34,7 @@ public class LevelSelectMenu : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         bool deathIsOpen = deathPanel != null && deathPanel.activeInHierarchy;
 
         // 死亡面板一出现，同时显示选关按钮

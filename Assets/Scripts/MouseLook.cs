@@ -34,6 +34,7 @@ public class MouseLook : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (Mouse.current == null)
             return;
 

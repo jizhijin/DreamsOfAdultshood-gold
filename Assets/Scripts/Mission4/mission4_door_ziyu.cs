@@ -16,6 +16,7 @@ public class Mission4_Door_ziyu : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (!opening || t >= 1f) return;
         t = Mathf.Min(1f, t + Time.deltaTime / Mathf.Max(0.01f, openTime));
         transform.position = start + Vector3.up * (openHeight * t);

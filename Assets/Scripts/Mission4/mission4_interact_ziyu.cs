@@ -23,6 +23,7 @@ public class Mission4_Interact_ziyu : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (game == null || bag == null || !game.MazeRunning)
         {
             SetPrompt("");

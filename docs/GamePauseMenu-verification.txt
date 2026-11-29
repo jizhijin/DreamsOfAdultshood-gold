@@ -1,0 +1,76 @@
+PASS: MainMenu / persistent menu installed
+PASS: MainMenu / Escape is ignored on the main menu
+PASS: Mission6_Jizhijin / the intended mission scene is active
+PASS: Mission6_Jizhijin / UI event system is available for the pause buttons
+PASS: Mission6_Jizhijin / Escape freezes the game and shows pause UI
+PASS: Mission6_Jizhijin / pause releases the pointer
+PASS: Mission6_Jizhijin / both navigation buttons are available before completion
+PASS: Mission6_Jizhijin / scaled clock, physics and enemies stay frozen
+PASS: Mission6_Jizhijin / pause blocks gameplay input and the unscaled scoring timer
+PASS: Mission6_Jizhijin / second Escape restores the previous time state
+PASS: Mission6_Jizhijin / resume preserves the original pointer mode
+PASS: Mission6_Jizhijin / RESUME GAME button resumes the mission
+PASS: Mission6_Jizhijin / photo opens before pausing
+PASS: Mission6_Jizhijin / five-second photo and scoring timer survive a longer pause
+PASS: Mission6_Jizhijin / second-stage night cycle and enemy patrols stay frozen
+PASS: Mission6_Jizhijin / resuming preserves remaining photo time
+PASS: Mission6_Jizhijin / answer panel is already paused independently
+PASS: Mission6_Jizhijin / global pause freezes answer-time scoring
+PASS: Mission6_Jizhijin / resume restores the answer panel without starting the maze
+PASS: MainMenu / MAIN MENU exits an unfinished mission and restores menu state
+PASS: Mission2_TianyuTang / the intended mission scene is active
+PASS: Mission2_TianyuTang / UI event system is available for the pause buttons
+PASS: Mission2_TianyuTang / Escape freezes the game and shows pause UI
+PASS: Mission2_TianyuTang / pause releases the pointer
+PASS: Mission2_TianyuTang / both navigation buttons are available before completion
+PASS: Mission2_TianyuTang / scaled clock, physics and enemies stay frozen
+PASS: Mission2_TianyuTang / pause blocks gameplay input and the unscaled scoring timer
+PASS: Mission2_TianyuTang / second Escape restores the previous time state
+PASS: Mission2_TianyuTang / resume preserves the original pointer mode
+PASS: Mission2_TianyuTang / RESUME GAME button resumes the mission
+PASS: MainMenu / MAIN MENU exits an unfinished mission and restores menu state
+PASS: Mission1 / the intended mission scene is active
+PASS: Mission1 / UI event system is available for the pause buttons
+PASS: Mission1 / Escape freezes the game and shows pause UI
+PASS: Mission1 / pause releases the pointer
+PASS: Mission1 / both navigation buttons are available before completion
+PASS: Mission1 / scaled clock, physics and enemies stay frozen
+PASS: Mission1 / pause blocks gameplay input and the unscaled scoring timer
+PASS: Mission1 / second Escape restores the previous time state
+PASS: Mission1 / resume preserves the original pointer mode
+PASS: Mission1 / RESUME GAME button resumes the mission
+PASS: MainMenu / MAIN MENU exits an unfinished mission and restores menu state
+PASS: ZhuohengWu Mission5 / the intended mission scene is active
+PASS: ZhuohengWu Mission5 / UI event system is available for the pause buttons
+PASS: ZhuohengWu Mission5 / Escape freezes the game and shows pause UI
+PASS: ZhuohengWu Mission5 / pause releases the pointer
+PASS: ZhuohengWu Mission5 / both navigation buttons are available before completion
+PASS: ZhuohengWu Mission5 / scaled clock, physics and enemies stay frozen
+PASS: ZhuohengWu Mission5 / pause blocks gameplay input and the unscaled scoring timer
+PASS: ZhuohengWu Mission5 / second Escape restores the previous time state
+PASS: ZhuohengWu Mission5 / resume preserves the original pointer mode
+PASS: ZhuohengWu Mission5 / RESUME GAME button resumes the mission
+PASS: MainMenu / MAIN MENU exits an unfinished mission and restores menu state
+PASS: Mission3 / the intended mission scene is active
+PASS: Mission3 / UI event system is available for the pause buttons
+PASS: Mission3 / Escape freezes the game and shows pause UI
+PASS: Mission3 / pause releases the pointer
+PASS: Mission3 / both navigation buttons are available before completion
+PASS: Mission3 / scaled clock, physics and enemies stay frozen
+PASS: Mission3 / pause blocks gameplay input and the unscaled scoring timer
+PASS: Mission3 / second Escape restores the previous time state
+PASS: Mission3 / resume preserves the original pointer mode
+PASS: Mission3 / RESUME GAME button resumes the mission
+PASS: MainMenu / MAIN MENU exits an unfinished mission and restores menu state
+PASS: Mission4 / the intended mission scene is active
+PASS: Mission4 / UI event system is available for the pause buttons
+PASS: Mission4 / Escape freezes the game and shows pause UI
+PASS: Mission4 / pause releases the pointer
+PASS: Mission4 / both navigation buttons are available before completion
+PASS: Mission4 / scaled clock, physics and enemies stay frozen
+PASS: Mission4 / pause blocks gameplay input and the unscaled scoring timer
+PASS: Mission4 / second Escape restores the previous time state
+PASS: Mission4 / resume preserves the original pointer mode
+PASS: Mission4 / RESUME GAME button resumes the mission
+PASS: MainMenu / MAIN MENU exits an unfinished mission and restores menu state
+PASS: no runtime errors

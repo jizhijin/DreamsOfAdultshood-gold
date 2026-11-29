@@ -57,6 +57,7 @@ public class Mission2_MonsterChase_Monster_TianyuTang : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (caught || player == null || agent == null)
             return;
 

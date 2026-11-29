@@ -39,6 +39,7 @@ public class Mission4_Station_ziyu : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (type == M4StationType.Stove && hasItem &&
             slotItem.state == M4State.Cut && game != null && game.MazeRunning)
         {

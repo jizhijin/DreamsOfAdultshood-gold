@@ -57,6 +57,7 @@ public class Mission5_CardHotbar_CardHotbar_ZhuohengWu : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null || Time.timeScale == 0f)
         {

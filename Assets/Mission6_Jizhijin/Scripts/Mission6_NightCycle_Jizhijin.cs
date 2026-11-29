@@ -31,6 +31,7 @@ public class Mission6_NightCycle_Jizhijin : MonoBehaviour
     public void ResetCycle() { CycleTime = 0; Apply(false); }
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (campaign.HazardsActive)
         {
             CycleTime = (CycleTime + Time.deltaTime) % (DaySeconds + NightSeconds);

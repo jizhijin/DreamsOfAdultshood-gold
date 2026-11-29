@@ -45,6 +45,7 @@ public class Mission2_Flashlight_MainCamera_TianyuTang : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (PressedToggle())
         {
             ToggleFlashlight();

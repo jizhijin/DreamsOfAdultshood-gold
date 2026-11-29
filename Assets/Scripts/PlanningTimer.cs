@@ -56,6 +56,7 @@ public class PlanningTimer : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (!counting)
             return;
 

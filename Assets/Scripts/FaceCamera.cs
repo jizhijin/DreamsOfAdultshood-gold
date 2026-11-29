@@ -14,6 +14,7 @@ public class FaceCamera : MonoBehaviour
 
     void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (mainCamera == null)
             return;
 

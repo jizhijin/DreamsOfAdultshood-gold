@@ -89,6 +89,7 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
     }
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (CurrentLevel == levels[0] && (Phase == Mission6_Phase_Jizhijin.Planning || Phase == Mission6_Phase_Jizhijin.Exploring) && !PuzzleOpen && Keyboard.current != null)
         {
             if (Keyboard.current.digit2Key.wasPressedThisFrame) { GoToSecondLevel(); return; }

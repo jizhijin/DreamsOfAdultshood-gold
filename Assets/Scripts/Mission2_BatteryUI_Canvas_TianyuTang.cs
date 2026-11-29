@@ -37,6 +37,7 @@ public class Mission2_BatteryUI_Canvas_TianyuTang : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         UpdateDisplay();
     }
 

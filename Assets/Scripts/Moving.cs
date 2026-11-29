@@ -42,6 +42,7 @@ public class Moving : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         x = 0;
         z = 0;
 

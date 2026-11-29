@@ -76,6 +76,7 @@ public class Teleporter : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (playerCollidersInside == 0 ||
             blockedUntilExit ||
             destination == null)

@@ -26,6 +26,7 @@ public class Mission4_Bag_ziyu : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (Keyboard.current == null) return;
         if (game != null && game.Ended) { SetOpen(false); return; }
 

@@ -14,6 +14,7 @@ public class FloatingItem : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         float y = Mathf.Sin(Time.time * speed) * height;
 
         transform.position =

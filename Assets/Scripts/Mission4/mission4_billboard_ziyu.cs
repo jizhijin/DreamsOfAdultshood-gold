@@ -7,6 +7,7 @@ public class Mission4_Billboard_ziyu : MonoBehaviour
 
     void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (cam == null)
         {
             if (Camera.main == null) return;

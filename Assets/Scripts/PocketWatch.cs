@@ -83,6 +83,7 @@ public class PocketWatch : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         // 时间开始前和开始后都可以按 E 查看怀表
         if (!finished &&
             Keyboard.current != null &&
@@ -207,7 +208,7 @@ public class PocketWatch : MonoBehaviour
 
         while (timer < fadeTime)
         {
-            timer += Time.unscaledDeltaTime;
+            timer += GamePauseMenu.UnpausedDeltaTime;
 
             color.a = Mathf.Lerp(
                 0f,
@@ -224,7 +225,7 @@ public class PocketWatch : MonoBehaviour
         hintText.color = color;
 
         // 保持显示
-        yield return new WaitForSecondsRealtime(
+        yield return GamePauseMenu.WaitUnpaused(
             hintDuration
         );
 
@@ -233,7 +234,7 @@ public class PocketWatch : MonoBehaviour
 
         while (timer < fadeTime)
         {
-            timer += Time.unscaledDeltaTime;
+            timer += GamePauseMenu.UnpausedDeltaTime;
 
             color.a = Mathf.Lerp(
                 maxAlpha,

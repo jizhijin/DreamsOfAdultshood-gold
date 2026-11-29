@@ -73,6 +73,7 @@ public class Mission5_LaunchPuzzle_Number6_ZhuohengWu : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (!initialized) return;
         bool selected = Time.timeScale > 0f && hotbar.isActiveAndEnabled && hotbar.SelectedSlotIndex == 1;
         bool activation = selected && !card2WasSelected;

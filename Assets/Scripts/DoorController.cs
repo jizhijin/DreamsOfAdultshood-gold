@@ -29,6 +29,7 @@ public class DoorController : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (playerNearby &&
             Keyboard.current != null &&
             Keyboard.current.fKey.wasPressedThisFrame)

@@ -33,6 +33,7 @@ public class Mission6_Enemy_Jizhijin : MonoBehaviour
     }
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (Agent == null || !Agent.isOnNavMesh || player == null) return;
         if (!campaign.HazardsActive) { Agent.isStopped = true; return; }
         Agent.isStopped = false;

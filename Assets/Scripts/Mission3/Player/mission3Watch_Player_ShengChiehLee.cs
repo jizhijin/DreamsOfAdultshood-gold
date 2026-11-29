@@ -13,6 +13,7 @@ public class mission3Watch_Player_ShengChiehLee : MonoBehaviour
     void Start() { transform.localPosition=hiddenPosition; transform.localRotation=Quaternion.Euler(hiddenRotation); visuals.SetActive(false); }
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if(manager==null) return;
         if(manager.CurrentPage==mission3Hotel_Manager_ShengChiehLee.Page.None && Keyboard.current!=null && Keyboard.current.qKey.wasPressedThisFrame) showing=!showing;
         bool visible=showing && manager.CurrentPage==mission3Hotel_Manager_ShengChiehLee.Page.None;

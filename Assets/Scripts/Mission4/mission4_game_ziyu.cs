@@ -85,6 +85,7 @@ public class Mission4_Game_ziyu : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         Keyboard kb = Keyboard.current;
 
         if (Ended)

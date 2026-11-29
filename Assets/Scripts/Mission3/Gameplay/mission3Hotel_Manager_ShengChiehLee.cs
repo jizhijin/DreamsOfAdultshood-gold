@@ -61,7 +61,7 @@ public class mission3Hotel_Manager_ShengChiehLee : MonoBehaviour
         !IsCompleted?"Use the lift terminal to settle your score.":loadingNextLevel?"Opening the next level...":
         NextLevelAvailable?"Score settled inside the lift. Continue when you are ready.":"The next level is not available yet. You can replay this mission.";
     public string FocusPrompt => focus == null ? "" : focus.Prompt;
-    public string Notice => Time.unscaledTime < noticeUntil ? notice : "";
+    public string Notice => Time.time < noticeUntil ? notice : "";
     public string CurrentNote => noteText;
     public float ElapsedSeconds => elapsed;
     public string ResultDescription => "CHECKED OUT  /  " + FinalScore + " / 100\n\nCorrect returns: " + result.correct + "/6  (+" + result.itemPoints + ")\nComplete guest pairs: " + result.sets + "/3  (+" + result.setPoints + ")\nExploration bonus: +" + result.explorationPoints + "\n\n" + string.Join("\n", Enumerable.Range(0,6).Select(i => mission3Rules_Manager_ShengChiehLee.Items[i] + "  >  " + (301+mission3Rules_Manager_ShengChiehLee.Owner(i)) + (!collected[i] ? " / NOT FOUND" : assignment[i] == mission3Rules_Manager_ShengChiehLee.Owner(i) ? " / RETURNED" : " / WRONG OWNER")));
@@ -86,6 +86,7 @@ public class mission3Hotel_Manager_ShengChiehLee : MonoBehaviour
     }
     void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         bool inside=IsInsideLift;
         if(inside!=previouslyInsideLift){previouslyInsideLift=inside;RefreshNextLevelStatus();}
         if(page==Page.Result&&!inside)SetPage(Page.None);
@@ -94,11 +95,11 @@ public class mission3Hotel_Manager_ShengChiehLee : MonoBehaviour
     }
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if(page==Page.Result)return;
         var k = Keyboard.current; if (k == null) return;
         if (page == Page.Map && k.mKey.wasPressedThisFrame) { SetPage(Page.None); return; }
         if(k.tabKey.wasPressedThisFrame&&(page==Page.None||page==Page.Checkout||page==Page.Journal)) { if(page==Page.Journal)BackToHotel();else OpenJournal();return; }
-        if (k.escapeKey.wasPressedThisFrame) { SetPage(page == Page.None ? Page.Pause : Page.None); return; }
         if (page != Page.None) return;
         elapsed += Time.deltaTime;
         if (k.mKey.wasPressedThisFrame) { SetPage(Page.Map); return; }
@@ -142,10 +143,10 @@ public class mission3Hotel_Manager_ShengChiehLee : MonoBehaviour
                 SetPage(Page.Checkout); break;
         }
     }
-    void Notify(string text) { notice = text; noticeUntil = Time.unscaledTime + 4; }
+    void Notify(string text) { notice = text; noticeUntil = Time.time + 4; }
     public void OpenJournal(){journalReturnPage=page==Page.Checkout?Page.Checkout:Page.None;SetPage(Page.Journal);}
     public void BackToHotel(){SetPage(page==Page.Journal?journalReturnPage:Page.None);}
-    public void ShowHint(string text) { notice=text; noticeUntil=Time.unscaledTime+8; }
+    public void ShowHint(string text) { notice=text; noticeUntil=Time.time+8; }
     public string CheckoutRequirement => ReturnsSubmitted?"Belongings returned. Enter the lift to settle your score.":Count<3 ? "Find "+(3-Count)+" more belongings to unlock checkout. You can preview the owner choices now." :
         Enumerable.Range(0,6).Any(i=>collected[i]&&assignment[i]<0) ? "Choose an owner for "+Enumerable.Range(0,6).Count(i=>collected[i]&&assignment[i]<0)+" remaining belongings. TAB: guest journal." : "All collected belongings have an owner. Confirm the return here, then enter the lift to settle.";
     public void QuitDemo()
@@ -216,6 +217,7 @@ public class mission3Hotel_Manager_ShengChiehLee : MonoBehaviour
     }
     void OnGUI()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (canvasUI != null) return;
         InitStyles(); float scale = Mathf.Min(Screen.width/1200f, Screen.height/800f);
         GUI.matrix = Matrix4x4.TRS(Vector3.zero, Quaternion.identity, Vector3.one * scale);
@@ -229,7 +231,7 @@ public class mission3Hotel_Manager_ShengChiehLee : MonoBehaviour
             if (focus != null) GUI.Label(new Rect(w/2-230,h/2+35,460,40), focus.Prompt, body);
             GUI.Label(new Rect(25,h-42,w-50,35), "WASD Move   SHIFT Run   E Interact   TAB Journal   M Floor map   ESC Pause", small);
         }
-        if (Time.unscaledTime < noticeUntil) GUI.Label(new Rect(25,102,w-50,44), notice, body);
+        if (Time.time < noticeUntil) GUI.Label(new Rect(25,102,w-50,44), notice, body);
         if (page == Page.None) return;
         GUI.color = new Color(.1f,.07f,.06f,.97f); GUI.DrawTexture(new Rect(0,150,w,h-150), Texture2D.whiteTexture); GUI.color = new Color(1,.94f,.79f);
         GUILayout.BeginArea(new Rect(90,170,w-180,h-190));

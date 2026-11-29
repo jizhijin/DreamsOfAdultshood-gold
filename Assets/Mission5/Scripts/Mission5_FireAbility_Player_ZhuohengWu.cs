@@ -28,6 +28,7 @@ public class Mission5_FireAbility_Player_ZhuohengWu : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         // Hotbar.Update has already run, so release stops fire in this same rendered frame.
         bool active = Time.timeScale > 0f && hotbar.isActiveAndEnabled &&
             hotbar.SelectedSlotIndex == 0;

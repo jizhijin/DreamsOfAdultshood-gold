@@ -41,7 +41,11 @@ public class mission3Guide_UI_ShengChiehLee : MonoBehaviour
         if(firstPickup)return;firstPickup=true;
         manager.ShowHint("In your bag! Match it to a guest's clues. Where you found it is not necessarily who owns it.");
     }
-    void Update(){Refresh();}
+    void Update()
+    {
+        if (GamePauseMenu.IsPaused) return;
+        Refresh();
+    }
     public void Refresh()
     {
         if(manager==null)return;

@@ -76,6 +76,7 @@ public class Mission5_FinalMultiplyPoster_ZhuohengWu : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (!ready) return;
         if (State == SequenceState.Locked)
         {
@@ -165,7 +166,7 @@ public class Mission5_FinalMultiplyPoster_ZhuohengWu : MonoBehaviour
         returnMessage.gameObject.SetActive(true);
         float fade = Mathf.Max(0.01f, messageTimingSource.hintFadeDuration);
         yield return FadeMessage(0f, messageColor.a, fade);
-        yield return new WaitForSecondsRealtime(Mathf.Max(0f, messageTimingSource.hintDuration));
+        yield return GamePauseMenu.WaitUnpaused(Mathf.Max(0f, messageTimingSource.hintDuration));
         yield return FadeMessage(messageColor.a, 0f, fade);
         returnMessage.gameObject.SetActive(false);
         returnMessage.color = messageColor;
@@ -181,7 +182,7 @@ public class Mission5_FinalMultiplyPoster_ZhuohengWu : MonoBehaviour
             color.a = Mathf.Lerp(from, to, Mathf.Clamp01(elapsed / duration));
             returnMessage.color = color;
             yield return null;
-            elapsed += Time.unscaledDeltaTime;
+            elapsed += GamePauseMenu.UnpausedDeltaTime;
         } while (elapsed < duration);
         Color endColor = messageColor;
         endColor.a = to;

@@ -105,6 +105,7 @@ public class Mission5_DarknessPlus_Card4_ZhuohengWu : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         // No scaled value is ever used as the next frame's baseline. Existing flicker
         // scripts may now write their normal/off values, which LateUpdate will capture.
         RestoreLighting();
@@ -112,6 +113,7 @@ public class Mission5_DarknessPlus_Card4_ZhuohengWu : MonoBehaviour
 
     private void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (!initialized) return;
 
         // Collectible disables its root collider synchronously after adding to the Bag.

@@ -27,6 +27,7 @@ public class mission3Lift_Prop_ShengChiehLee : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (leftDoor == null || rightDoor == null) return;
         leftDoor.localPosition = Vector3.MoveTowards(leftDoor.localPosition,
             leftClosed + (IsOpen ? Vector3.left * travel : Vector3.zero), speed * Time.deltaTime);

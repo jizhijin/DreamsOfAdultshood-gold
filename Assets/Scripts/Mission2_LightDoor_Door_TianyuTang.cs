@@ -55,6 +55,7 @@ public class Mission2_LightDoor_Door_TianyuTang : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (opened)
         {
             doorPanel.localPosition = Vector3.MoveTowards(

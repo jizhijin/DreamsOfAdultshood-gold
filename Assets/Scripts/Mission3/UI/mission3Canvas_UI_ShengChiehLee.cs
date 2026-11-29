@@ -36,6 +36,7 @@ public class mission3Canvas_UI_ShengChiehLee : MonoBehaviour
     }
     void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         if(manager == null) return;
         Refresh();
     }
@@ -95,7 +96,7 @@ public class mission3Canvas_UI_ShengChiehLee : MonoBehaviour
     public void Begin() { manager.BackToHotel(); }
     public void Map() { manager.SetPage(mission3Hotel_Manager_ShengChiehLee.Page.Map); }
     public void Journal() { manager.OpenJournal(); }
-    public void Pause() { manager.SetPage(mission3Hotel_Manager_ShengChiehLee.Page.Pause); }
+    public void Pause() { FindFirstObjectByType<GamePauseMenu>()?.Pause(); }
     public void Review() { if(reviewButton.interactable) manager.SetPage(mission3Hotel_Manager_ShengChiehLee.Page.Confirm); }
     public void Edit() { manager.SetPage(mission3Hotel_Manager_ShengChiehLee.Page.Checkout); }
     public void Finish() { manager.CompleteCheckout(); }

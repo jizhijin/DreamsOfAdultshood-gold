@@ -34,6 +34,7 @@ public class Mission2_PreparationTimer_PlanningClock_TianyuTang : MonoBehaviour
 
     private void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (!planning)
             return;
 

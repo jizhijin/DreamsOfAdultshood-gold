@@ -19,6 +19,7 @@ public class HeadBob : MonoBehaviour
 
     void LateUpdate()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (Keyboard.current == null)
             return;
 

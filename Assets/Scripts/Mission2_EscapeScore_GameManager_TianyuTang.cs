@@ -37,6 +37,7 @@ public class Mission2_EscapeScore_GameManager_TianyuTang : MonoBehaviour
 
     void Update()
     {
+        if (GamePauseMenu.IsPaused) return;
         if (escapeStarted && !escaped)
             escapeTime += Time.deltaTime;
     }
