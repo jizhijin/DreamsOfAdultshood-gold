@@ -36,11 +36,13 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
     Vector3 gateClosed;
     bool watchVisible;
     bool entryCursor;
+    GameObject hudBackground;
     static int restartAt;
     static Mission6_Score_Jizhijin checkpointScore;
     void Awake() { if (navigation != null) navigationInstance = NavMesh.AddNavMeshData(navigation); }
     void Start()
     {
+        ConfigureHud();
         Time.timeScale = 1; RenderSettings.fog = false;
         watch.enabled = false; gateClosed = firstGate.localPosition;
         int initial = restartAt; restartAt = 0;
@@ -121,12 +123,48 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
     {
         if (CurrentLevel == null) return;
         var d = CurrentLevel.Data;
-        timer.text = "LEVEL " + d.number + "   " + Mathf.Max(0, d.timeLimit - Elapsed).ToString("0") + "s";
+        timer.gameObject.SetActive(false);
         foreach (var p in puzzles) if (p.gameObject.activeSelf && p.timeText != null) p.timeText.text = "TIME LEFT " + Mathf.Max(0, d.timeLimit - Elapsed).ToString("0") + "s   |   ELAPSED " + Elapsed.ToString("0.0") + "s   |   " + (d.number == 2 ? night.Status + " (PAUSED)" : "SCROLL LETTER LIST FOR MORE TILES");
         if (watch.timerText != null) watch.timerText.text = Mathf.FloorToInt(Mathf.Max(0, d.timeLimit - Elapsed) / 60).ToString("00") + ":" + Mathf.CeilToInt(Mathf.Max(0, d.timeLimit - Elapsed) % 60).ToString("00");
-        objective.text = Phase == Mission6_Phase_Jizhijin.Planning ? "LEVEL " + d.number + "   PLAN " + Mathf.CeilToInt(PlanLeft) + "s   /   MOVE AND LEAVE EARLY" :
-            Phase == Mission6_Phase_Jizhijin.Transition ? "GATE OPEN   /   WALK THROUGH TO LEVEL 2" :
-            "LEVEL " + d.number + (d.number == 1 ? "   OPTIONAL PUZZLE / ENTER LEVEL 2 ANYTIME   " : "   COMPLETE AT LEAST ") + d.minimumWords + " / " + d.words.Length + " WORDS" + (d.number == 2 ? "   /   AVOID THE SENTINELS" : "");
+        objective.text = "AVOID SENTINELS / USE COVER";
+        objective.gameObject.SetActive(d.number == 2 && Phase == Mission6_Phase_Jizhijin.Exploring && !PuzzleOpen);
+        if (hudBackground != null) hudBackground.SetActive(Phase == Mission6_Phase_Jizhijin.Exploring && !PuzzleOpen);
+    }
+    public void ConfigureHud()
+    {
+        // Keep the maze view clear; the hidden stage clock still drives scoring.
+        timer.text = "";
+        timer.gameObject.SetActive(false);
+        ConfigureHudLabel(night.countdown, 16, 30, 20);
+        ConfigureHudLabel(photo.statusText, 50, 50, 18);
+        ConfigureHudLabel(objective, 108, 26, 17);
+        var parent = objective.transform.parent;
+        var existing = parent.Find("CompactHudBackground_Jizhijin");
+        hudBackground = existing != null ? existing.gameObject : new GameObject("CompactHudBackground_Jizhijin", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+        var backgroundRect = hudBackground.GetComponent<RectTransform>();
+        backgroundRect.SetParent(parent, false);
+        backgroundRect.SetAsFirstSibling();
+        backgroundRect.anchorMin = backgroundRect.anchorMax = backgroundRect.pivot = Vector2.one;
+        backgroundRect.anchoredPosition = new Vector2(-10, -8);
+        backgroundRect.sizeDelta = new Vector2(380, 132);
+        var background = hudBackground.GetComponent<UnityEngine.UI.Image>();
+        background.color = new Color(.015f, .035f, .045f, .55f);
+        background.raycastTarget = false;
+        hudBackground.SetActive(false);
+        objective.text = "AVOID SENTINELS / USE COVER";
+        photo.Refresh();
+    }
+    static void ConfigureHudLabel(TMP_Text label, float top, float height, float fontSize)
+    {
+        var rect = label.rectTransform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.one;
+        rect.anchoredPosition = new Vector2(-20, -top);
+        rect.sizeDelta = new Vector2(350, height);
+        label.fontSize = fontSize;
+        label.alignment = TextAlignmentOptions.TopRight;
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.margin = Vector4.zero;
+        label.raycastTarget = false;
     }
     public void OpenPuzzle(Mission6_Grid_Level_Jizhijin level)
     {

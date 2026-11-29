@@ -64,6 +64,7 @@ public static class Mission6_GridBuilder_Jizhijin
         campaign.timer = Label("StageTimer_Jizhijin", canvas.transform, "", 20, new Vector2(0,340),new Vector2(1000,30));
         var status = Label("PhotoStatus_Jizhijin", canvas.transform,"",17,new Vector2(0,280),new Vector2(1000,26)); campaign.photo.statusText=status; campaign.photoHint=status.gameObject;
         campaign.night.countdown=Label("NightCountdown_Jizhijin",canvas.transform,"",18,new Vector2(0,250),new Vector2(1100,30));campaign.night.countdown.gameObject.SetActive(false);
+        campaign.ConfigureHud();
         var enterSecond=Button("EnterLevel2_Anytime",canvas.transform,"ENTER LEVEL 2 [2]",new Vector2(445,-260));UnityEventTools.AddPersistentListener(enterSecond.onClick,campaign.GoToSecondLevel);campaign.enterSecondButton=enterSecond.gameObject;enterSecond.GetComponent<RectTransform>().sizeDelta=new Vector2(260,64);enterSecond.transform.Find("Label").GetComponent<RectTransform>().anchoredPosition=new Vector2(0,9);Label("EnterLevel2_CursorHint",enterSecond.transform,"TAB: LOOK / CURSOR",13,new Vector2(0,-18),new Vector2(250,18));
         campaign.stageResult=Label("LastGrade_Jizhijin",canvas.transform,"",18,new Vector2(0,-275),new Vector2(1100,55));
         var bag=Panel("LetterBag_Jizhijin",canvas.transform,new Color(.035f,.07f,.09f,.94f),false); bag.GetComponent<RectTransform>().anchoredPosition=new Vector2(0,-320);bag.GetComponent<RectTransform>().sizeDelta=new Vector2(1000,60);

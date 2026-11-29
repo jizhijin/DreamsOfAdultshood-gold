@@ -35,6 +35,10 @@ public class Mission6_Photo_Player_Jizhijin : MonoBehaviour
         if (Used || !CanUse() || photoPanel == null) return false;
         Used = true; expiresAt = Time.time + Duration; photoPanel.SetActive(true); countdownText.text = "MAP PHOTO / 5s"; Refresh(); return true;
     }
-    void Refresh() { if (statusText != null) statusText.text = Used ? "PHOTO USED / 0 LEFT" : "Z MAP PHOTO / ONCE THIS LEVEL / 5s"; }
+    public void Refresh()
+    {
+        if (statusText != null)
+            statusText.text = "WASD MOVE / SHIFT SPRINT\n" + (IsVisible ? "Z CLOSE MAP" : Used ? "Z MAP USED" : "Z MAP / ONCE / 5s");
+    }
     void OnDisable() { Close(); }
 }
