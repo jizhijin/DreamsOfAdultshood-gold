@@ -43,6 +43,7 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
     void Start()
     {
         ConfigureHud();
+        ConfigureFailurePanel();
         Time.timeScale = 1; RenderSettings.fog = false;
         watch.enabled = false; gateClosed = firstGate.localPosition;
         int initial = restartAt; restartAt = 0;
@@ -109,13 +110,17 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
         if (Phase == Mission6_Phase_Jizhijin.Planning)
         {
             PlanLeft = Mathf.Max(0, PlanLeft - Time.deltaTime);
-            if (PlanLeft <= 0) Fail("PLAN time expired. Leave the starting room before 30 seconds.");
+            if (PlanLeft <= 0) Fail("<b>PLANNING TIME RAN OUT</b>\n\nYou did not leave the start area within 30 seconds.\nLeave the starting room before PLAN ends.");
         }
         // Answer selection counts toward the clear time, even while hazards are paused.
         if (Phase == Mission6_Phase_Jizhijin.Exploring)
         {
             Elapsed += Time.unscaledDeltaTime;
-            if (Elapsed >= CurrentLevel.Data.timeLimit) Fail("Time expired. Try a shorter route and complete enough words.");
+            if (Elapsed >= CurrentLevel.Data.timeLimit)
+            {
+                var data = CurrentLevel.Data;
+                Fail("<b>LEVEL TIME LIMIT REACHED</b>\n\nYou used all " + data.timeLimit.ToString("0") + " seconds in Level " + data.number + ".\nTake a shorter route and complete at least " + data.minimumWords + " / " + data.words.Length + " words.");
+            }
         }
         RefreshHud();
     }
@@ -166,6 +171,22 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
         label.margin = Vector4.zero;
         label.raycastTarget = false;
     }
+    public void ConfigureFailurePanel()
+    {
+        var title = deathPanel.transform.Find("Title").GetComponent<TMP_Text>();
+        title.text = "LEVEL FAILED";
+        title.fontSize = 38;
+        title.rectTransform.anchoredPosition = new Vector2(0, 150);
+        title.rectTransform.sizeDelta = new Vector2(1050, 60);
+        deathReason.fontSize = 22;
+        deathReason.richText = true;
+        deathReason.alignment = TextAlignmentOptions.Center;
+        deathReason.textWrappingMode = TextWrappingModes.Normal;
+        deathReason.rectTransform.anchoredPosition = new Vector2(0, 20);
+        deathReason.rectTransform.sizeDelta = new Vector2(1000, 170);
+        var retry = deathPanel.transform.Find("Retry").GetComponent<RectTransform>();
+        retry.anchoredPosition = new Vector2(0, -135);
+    }
     public void OpenPuzzle(Mission6_Grid_Level_Jizhijin level)
     {
         if (CurrentLevel != level || Phase != Mission6_Phase_Jizhijin.Exploring || PuzzleOpen) return;
@@ -203,7 +224,12 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
         if (Phase == Mission6_Phase_Jizhijin.Failed || Phase == Mission6_Phase_Jizhijin.Finished) return;
         Phase = Mission6_Phase_Jizhijin.Failed; PuzzleOpen = false; photo.Close(); enterSecondButton.SetActive(false);
         foreach (var p in puzzles) p.gameObject.SetActive(false);
-        deathPanel.SetActive(true); deathReason.text = reason; SetPlayerControl(false); Time.timeScale = 0;
+        bagPanel.SetActive(false); photoHint.SetActive(false);
+        if (hudBackground != null) hudBackground.SetActive(false);
+        deathReason.text = reason;
+        deathReason.gameObject.SetActive(true);
+        deathPanel.transform.SetAsLastSibling();
+        deathPanel.SetActive(true); SetPlayerControl(false); Time.timeScale = 0;
     }
     public void Replay()
     {

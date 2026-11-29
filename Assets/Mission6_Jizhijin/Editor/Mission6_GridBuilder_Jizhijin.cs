@@ -110,6 +110,7 @@ public static class Mission6_GridBuilder_Jizhijin
         BuildNavigation(campaign);
         BuildEnemies(campaign);
         campaign.deathPanel=Panel("DeathPanel_Jizhijin",canvas.transform,new Color(.02f,.04f,.06f,1),true);Label("Title",campaign.deathPanel.transform,"TRY ANOTHER ROUTE",36,new Vector2(0,100),new Vector2(1100,60));campaign.deathReason=Label("Reason",campaign.deathPanel.transform,"",22,new Vector2(0,20),new Vector2(1050,100));UnityEventTools.AddPersistentListener(Button("Retry",campaign.deathPanel.transform,"RETRY LEVEL",new Vector2(0,-100)).onClick,campaign.Replay);campaign.deathPanel.SetActive(false);watch.deathPanel=campaign.deathPanel;
+        campaign.ConfigureFailurePanel();
         campaign.finishPanel=Panel("Campaign_Results",canvas.transform,new Color(.02f,.04f,.06f,1),true);campaign.finishText=Label("Results",campaign.finishPanel.transform,"",30,new Vector2(0,50),new Vector2(1100,460));UnityEventTools.AddPersistentListener(Button("Replay",campaign.finishPanel.transform,"PLAY AGAIN",new Vector2(-145,-250)).onClick,campaign.Replay);UnityEventTools.AddPersistentListener(Button("NextMission",campaign.finishPanel.transform,"NEXT MISSION",new Vector2(145,-250)).onClick,campaign.NextMission);campaign.finishPanel.SetActive(false);
         EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);AssetDatabase.SaveAssets();Selection.activeGameObject=rootGo;
     }

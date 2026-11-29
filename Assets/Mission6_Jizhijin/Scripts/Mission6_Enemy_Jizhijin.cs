@@ -48,6 +48,8 @@ public class Mission6_Enemy_Jizhijin : MonoBehaviour
             if (!Agent.pathPending && Agent.remainingDistance <= .5f) patrolIndex = (patrolIndex + 1) % patrolPoints.Length;
         }
         Vector3 a = transform.position, b = player.position; a.y = b.y = 0;
-        if (visible && Vector3.Distance(a, b) <= catchDistance) campaign.Fail("A sentinel caught you. Break its line of sight around walls and use the map to plan another route.");
+        if (visible && Vector3.Distance(a, b) <= catchDistance)
+            campaign.Fail("<b>CAUGHT BY A SENTINEL</b>\n\nAn enemy reached you" + (campaign.night.IsNight ? " during the night." : ".") +
+                "\nSprint with SHIFT and use walls to break its line of sight." + (campaign.night.IsNight ? "\nEnemies move faster at night." : ""));
     }
 }
