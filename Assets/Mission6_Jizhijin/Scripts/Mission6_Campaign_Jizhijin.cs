@@ -131,9 +131,10 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
         timer.gameObject.SetActive(false);
         foreach (var p in puzzles) if (p.gameObject.activeSelf && p.timeText != null) p.timeText.text = "TIME LEFT " + Mathf.Max(0, d.timeLimit - Elapsed).ToString("0") + "s   |   ELAPSED " + Elapsed.ToString("0.0") + "s   |   " + (d.number == 2 ? night.Status + " (PAUSED)" : "SCROLL LETTER LIST FOR MORE TILES");
         if (watch.timerText != null) watch.timerText.text = Mathf.FloorToInt(Mathf.Max(0, d.timeLimit - Elapsed) / 60).ToString("00") + ":" + Mathf.CeilToInt(Mathf.Max(0, d.timeLimit - Elapsed) % 60).ToString("00");
-        objective.text = "AVOID SENTINELS / USE COVER";
-        objective.gameObject.SetActive(d.number == 2 && Phase == Mission6_Phase_Jizhijin.Exploring && !PuzzleOpen);
-        if (hudBackground != null) hudBackground.SetActive(Phase == Mission6_Phase_Jizhijin.Exploring && !PuzzleOpen);
+        bool planning = Phase == Mission6_Phase_Jizhijin.Planning;
+        UpdatePlanningHud(planning, d.number);
+        objective.gameObject.SetActive(planning || (d.number == 2 && Phase == Mission6_Phase_Jizhijin.Exploring && !PuzzleOpen));
+        if (hudBackground != null) hudBackground.SetActive(planning || (Phase == Mission6_Phase_Jizhijin.Exploring && !PuzzleOpen));
     }
     public void ConfigureHud()
     {
@@ -156,8 +157,28 @@ public class Mission6_Campaign_Jizhijin : MonoBehaviour
         background.color = new Color(.015f, .035f, .045f, .55f);
         background.raycastTarget = false;
         hudBackground.SetActive(false);
-        objective.text = "AVOID SENTINELS / USE COVER";
+        UpdatePlanningHud(true, 1);
         photo.Refresh();
+    }
+    public static string PlanningHint(int levelNumber)
+    {
+        const string basics = "COLLECT LETTERS\nCOMPLETE THE CROSSWORD\nZ: VIEW MAP DURING EXPLORATION";
+        return levelNumber == 2 ? basics + "\nAVOID SENTINELS\nNIGHT AFTER 30s OF EXPLORING\nDARKNESS REDUCES VISIBILITY" : basics;
+    }
+    void UpdatePlanningHud(bool planning, int levelNumber)
+    {
+        float height = planning ? (levelNumber == 2 ? 144 : 84) : 26;
+        if (objective.rectTransform.sizeDelta.y != height)
+            ConfigureHudLabel(objective, planning ? 16 : 108, height, planning ? 18 : 17);
+        if (planning && objective.rectTransform.sizeDelta.x != 390)
+            objective.rectTransform.sizeDelta = new Vector2(390, height);
+        objective.text = planning ? PlanningHint(levelNumber) : "AVOID SENTINELS / USE COVER";
+        if (hudBackground != null)
+        {
+            var rect = hudBackground.GetComponent<RectTransform>();
+            var size = planning ? new Vector2(420, levelNumber == 2 ? 168 : 108) : new Vector2(380, 132);
+            if (rect.sizeDelta != size) rect.sizeDelta = size;
+        }
     }
     static void ConfigureHudLabel(TMP_Text label, float top, float height, float fontSize)
     {
